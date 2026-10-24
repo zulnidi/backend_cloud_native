@@ -1,18 +1,13 @@
+from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from django.urls import path, include
-from .views import CompanyViewSet, MaterialListingViewSet, health
 
-# Crea un router para registrar rutas REST automáticamente.
+from companies.views import CompanyViewSet, MaterialListingViewSet, health
+
 router = DefaultRouter()
+router.register(r'companies', CompanyViewSet, basename='companies')
+router.register(r'materials', MaterialListingViewSet, basename='materials')
 
-# Registra las rutas de empresas.
-router.register(r"companies", CompanyViewSet, basename="companies")
-
-# Registra las rutas de publicaciones de materiales.
-router.register(r"materials", MaterialListingViewSet, basename="materials")
-
-# Expone las rutas públicas de la app.
 urlpatterns = [
-    path("health/", health),
-    path("", include(router.urls)),
+    path('health/', health),
+    path('', include(router.urls)),
 ]
